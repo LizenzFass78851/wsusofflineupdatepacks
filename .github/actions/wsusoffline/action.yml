@@ -64,7 +64,6 @@ runs:
       shell: bash
       run: |
         sudo apt-get -y update # && sudo apt-get -y upgrade && sudo apt-get -y dist-upgrade
-        ls --version | grep -q uutils && sudo apt-get remove -y --allow-remove-essential coreutils-from-uutils
 
     - name: install
       env: 
