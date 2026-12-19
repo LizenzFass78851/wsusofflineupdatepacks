@@ -87,7 +87,7 @@ jobs:
     needs: [ clear_cache ]
     if: ${{ !cancelled() && needs.clear_cache.result != 'failure' && github.event.inputs.build_latest != 'no' }}
 
-    steps:
+    steps: &build_steps
 
       - *clone
 
@@ -142,23 +142,4 @@ jobs:
     needs: [ clear_cache, build_latest ]
     if: ${{ !cancelled() && needs.clear_cache.result != 'failure' && github.event.inputs.build_esr != 'no' }}
 
-    steps:
-
-      - *clone
-
-      - uses: mathio/gha-cleanup@v1
-        if: ${{ contains(matrix.target, 'x64') }}
-        with:
-          remove-browsers: true
-          verbose: true
-
-      - name: Generate wsusofflineupdatepacks
-        uses: ./.github/actions/wsusoffline
-        with:
-          target: ${{ matrix.target }}
-          cachekey: ${{ matrix.cachekey }}
-          git_branch: ${{ env.GIT_BRANCH }}
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          compare_file0: ${{ env.COMPARE_FILE0 }}
-          compare_file1: ${{ env.COMPARE_FILE1 }}
-          repository: ${{ github.repository }}
+    steps: *build_steps
