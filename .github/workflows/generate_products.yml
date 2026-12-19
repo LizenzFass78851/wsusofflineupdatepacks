@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/generate_products.yml'
       - '.github/actions/wsusoffline/**'
+      - '.github/actions/clear_cache/**'
   schedule:
     - cron: '34 14 */3 * 2'
   workflow_dispatch:
