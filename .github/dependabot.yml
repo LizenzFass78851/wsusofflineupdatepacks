@@ -2,9 +2,9 @@ version: 2
 updates:
 
   - package-ecosystem: "github-actions"
-    directories: 
+    directories:
       - "/"
-      - "/.github/actions/wsusoffline/"
+      - "/.github/actions/*/"
     schedule:
       interval: "weekly"
       day: saturday
